@@ -1,0 +1,34 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+venv313/
+.venv/
+
+# Generated databases and embeddings
+src/embeddings_output/
+src/processed/
+
+# Generated lecture data
+src/extracted_pages.json
+
+# Original lecture files
+pdfs/
+data/
+
+# Model cache
+.cache/
+models/
+model_cache/
+
+# Secrets
+.env
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

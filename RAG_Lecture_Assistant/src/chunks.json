@@ -1,0 +1,842 @@
+[
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 1,
+        "text": "Search Engine Architecture & Query Processing Lecture 2: Core Building Blocks, Indexing, and Retrieval Pipelines CS418 Storage & Information Retrieval INSTRUCTOR Dr. Ebtsam AbdelHakam DEPARTMENT Computer Science Dept, Minia University"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 2,
+        "text": "1 •Keyword Search 2 •Semantic Search 3 •Hybrid Search Search Approaches"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 3,
+        "text": "1. Traditional Keyword Search (Lexical Search) Keyword search matches the exact terms entered by a user against the terms indexed in documents using statistical weighting models. - Underlying Mechanism: Inverted index data structures using term frequency scoring (e.g., TF-IDF, BM25). •Strengths: - Extremely fast and efficient at scale. - Highly reliable for exact matches, serial numbers, proper nouns, and technical codes (e.g., Error 404, SKU-9921). •Weaknesses: •Suffers from the vocabulary mismatch problem (e.g., searching for \"automobile\" will fail to retrieve a document that only uses the word \"car\"). •Blind to synonyms, context, and user intent."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 4,
+        "text": "Inverted index"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 5,
+        "text": "2. Semantic Search Semantic search looks beyond exact words to understand the underlying meaning and intent of a query and documents. Underlying Mechanism: Deep learning embedding models (Bi-Encoders/Cross-Encoders) convert text into high-dimensional dense vectors stored in vector databases, retrieving results via distance metrics like cosine similarity. Strengths: Excellent at capturing conceptual alignment (e.g., a query for \"heart health\" successfully retrieves documents discussing \"cardiovascular fitness\"). Handles paraphrasing, polysemy, and multilingual or cross-lingual queries naturally. Weaknesses: Often struggles with precise keyword lookups, acronyms, or specific alphanumeric codes. Computationally heavier and requires specialized infrastructure (vector databases, GPUs/accelerators)."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 6,
+        "text": "3. Hybrid Search • Hybrid search combines both lexical (keyword) and dense (semantic) retrieval into a single unified pipeline to capture the strengths of both paradigms. • Underlying Mechanism: Runs parallel searches across an inverted index and a vector index, then merges and re-ranks the results using score normalization or fusion algorithms like Reciprocal Rank Fusion (RRF). • Strengths: - Provides the \"best of both worlds\"—maintaining high precision for exact terms while retaining conceptual intelligence for broad queries. - Highly robust for modern enterprise search engines and Retrieval-Augmented Generation (RAG) pipelines. • Weaknesses: Increased system complexity and infrastructure overhead."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 7,
+        "text": "SYSTEM OBJECTIVES Requirements of Designing a Search Engine Effectiveness (Quality) Retrieve the most relevant document set possible for any given query. Efficiency (Speed) Process massive user request volumes with minimal latency. Result accuracy & relevance Absence of spam & good ad selection High-quality result presentation fast/little response time High concurrency scaling Disaster & security"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 8,
+        "text": "CORE ARCHITECTURE Search Engine Basic Building Blocks 01 02 The Indexing Process Input: Raw documents collection. Output: Inverted index & data structures. The Query Process Input: User query string. Output: Ranked list of relevant document snippets."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 9,
+        "text": "ARCHITECTURAL BLUEPRINT The Indexing Process Document Data Store Text Transformation Email, web pages, news articles Text Acquisition Index Creation Index"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 10,
+        "text": "ARCHITECTURAL BLUEPRINT Query Process Document Data Store User Interaction Queries & Snippets Ranking Scoring & Matching Index Log Data Evaluation"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 11,
+        "text": "The Query Process Components 1. User Interaction Supports creation and refinement of user queries, applies spell checking, and organizes final results display. 2. Ranking Engine Uses queries and indexes to compute relevance scores and generate a sorted list of documents. 3. Evaluation Monitors system effectiveness and efficiency offline using recorded user behavior and log data."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 12,
+        "text": "INTERFACE LAYER User Interaction & Query Transformation 1 2 3 Query Parsing & Acceptance Accepts raw user input, defines query language syntax, and normalizes formatting. Query Transformation Converts search terms into valid index vocabulary tokens matching the index database. Spell Checking & Refinement Applies: - synonym expansion Automatic query suggestion Did-you-mean spell correction Collect Relevance feedback Display Results Organizes top-ranked results by score Highlights matching words & generate Snippets Retrieves query-relevant advertising 4"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 13,
+        "text": "CORE ENGINE The Ranking Component The ranking component is the core of the search engine. It translates transformed queries into scored document lists using rigorous retrieval models. Efficiency Factor Determined directly by used index data structures (the index) for fast retrieve. Effectiveness Factor Determined by the mathematical retrieval model and term weighting."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 14,
+        "text": "SCORING MECHANICS Document Scoring & Dot Product Document Scoring: Assigns a relevance score (0–1) based on query match quality. Often considered the most closely-guarded proprietary secret in commercial search engines. BASIC FORM: DOT PRODUCT OF QUERY & DOCUMENT WEIGHTS Score(Q, D) = ∑ (wq,t × wd,t) UPDATED"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 15,
+        "text": "PERFORMANCE MONITORING The Evaluation Component Key Responsibilities Online vs. Offline While logging user and system data occurs live online, full evaluation is primarily an offline activity that serves as a critical pillar for ongoing search application optimization. Measure and monitor system performance Record and analyze user behavior via logs Tune and improve ranking algorithms Main Evaluation goal:"
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 16,
+        "text": "LOG ANALYTICS Applications of Query Logs Query Suggestion & Spell Check Uses historical clickthrough data to generate spelling corrections and autocomplete prompts. Caching & Speed Stores results of frequent common queries to accelerate response times and reduce compute load. Dwell Time Tracking Records time spent by users on specific documents to infer relevance and satisfaction. Ad Targeting & Revenue Identifies commercial intent in queries to serve relevant ads and generate new revenue streams."
+    },
+    {
+        "source": "02-Lect_Search_Engine_Architecture part1.pdf",
+        "page": 17,
+        "text": "Practical Exam: Project: all team members must be in the same lab- section Next Lecture: Document Indexing & Inverted File Construction"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 1,
+        "text": "Information Storage and Retrieval (CS418) Lecture 3: Text Processing & Transformation Dr. Ebtsam AbdelHakam Computer Science Dept. Minia University"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 3,
+        "text": "TEXT TRANSFORMATION Lecture 3 · Text processing · updated with 2025–26 course material Documents (at indexing time) Parse / extract text Tokenize Normalize Stop & stem Index terms Queries (at search time) Parse query Tokenize Normalize Stop & stem Query terms • Same chain on both sides: if “CAR” is indexed as “car”, the query must also become “car”. • Every choice trades recall against precision and is language- and collection- dependent: test it, do not assume."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 4,
+        "text": "Walid Magdy, TTDS 2017/2018 TEXT TRANSFORMATION • Text transformation steps are applied to both documents (before indexing) and queries (before processing): • Objective →identify the optimal form of the term to be indexed to achieve the best retrieval performance. • Standard text pre-processing steps: 1. Tokenization 2. Stopping 3. Normalization 4. Stemming/ lemmatization 5. POS tagging"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 5,
+        "text": "Walid Magdy, TTDS 2017/2018 TOKENIZATION • Tokenizer: A document is converted to a stream of tokens, e.g. individual words. (breaking down the extracted text into individual words or terms (tokens)). • Early IR systems: – any sequence of alphanumeric characters of length 3 or more – terminated by a space or other special character. • Sentence →tokenization (splitting) →tokens • Atoken is an instance of a sequence of characters • Typical technique: split at non-letter characters (space) • Each such token is now a candidate for an index entry (term), after further processing. • Handling special cases like hyphenated words, contractions, and abbreviations. – “Bigcorp's 2007 bi-annual report showed profits rose 10%.” → – “bigcorp 2007 annual report showed profits rose”"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 6,
+        "text": "Walid Magdy, TTDS 2017/2018 • This is a very exciting lecture on the technologies of text • Stop words: words (determiners, prepositions) have little meaning on their own. → the, a, is, he, I, him, for, on, to, very, … • High frequencies ≈ 30-40% of collection • Benefits: reduce index space, improve response time, improve effectiveness • Stop words • influence on sentence structure • less influence on topic (aboutness)"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 7,
+        "text": "STOPPING: STOP WORDS • Stopword list can be created from high frequency words or based on a standard list • Lists are customized for applications, domains, and even parts of documents • Stop words Can be important in combinations: • Phrase queries: “King of Denmark”, “Let it be”, “To be or not to be” • “Relational” queries: “flights to London”"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 8,
+        "text": "WORD NORMALIZATION • Word normalization standardizes words into a common format to improve text processing. The simplest form, case folding, converts all letters to lowercase so that words like “Woodchuck” and “woodchuck” are treated the same—useful for tasks such as information retrieval and speech recognition. • However, for tasks like sentiment analysis, text classification, or machine translation, preserving case is often better because distinctions like “US” (country) vs. “us” (pronoun) are meaningful."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 9,
+        "text": "Walid Magdy, TTDS 2017/2018 • Objective →make words with different surface forms look the same • Document: “this is my CAR!!” Query: “car” should “car” match “CAR”? • Sentence →tokenisation →tokens →normalisation →terms to be indexed • Same tokenisation/normalisation steps should be applied to documents & queries"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 10,
+        "text": "Walid Magdy, TTDS 2017/2018 • Search for: “play” should it match: “played”, “playing”, “player”? • Many morphological variations of words however they have the same meaning. • inflectional (plurals, tenses) • derivational (making verbs nouns etc.) • In most cases, aboutness does not change • Stemmers attempt to reduce morphological variations of words to a root form/ common stem. • usually involves removing suffixes (in English) • Can be done at indexing time or as part of query processing."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 11,
+        "text": "Stemming • Generally a small but significant effectiveness improvement but it can be crucial for some languages – e.g., 5-10% improvement for English, - up to 50% in Arabic."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 12,
+        "text": "Walid Magdy, TTDS 2017/2018 • Two basic types 1. Dictionary-based: uses lists of related words 2. Algorithmic: uses program to determine related words"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 13,
+        "text": "Walid Magdy, TTDS 2017/2018 • Most common algorithm for stemming English: Consists of a series of rules designed to the longest possible suffix at each step. • Produces stems not words. • Example rules in Porter stemmer • sses →ss • y →i • ies →i • ement →null (processes →process) (reply →repli) (replies →repli) (replacement →replac)"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 14,
+        "text": "False Positive (Over- stemming): when cuts too much off two completely different words, incorrectly reducing them to the same root. False Negative (Under- stemming): fail to reduce two words with the same meaning to the same root. Matrices→matric , matrix→matrix"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 17,
+        "text": "STEMMING: WHEN DOES IT HELP? Lecture 3 · Text processing · updated with 2025–26 course material Recall goes up “operating” also finds operate, operates, operated - Largest gains in morphologically rich languages (e.g. German, Arabic) Precision goes down Query “operating AND system” also matches “operational” documents Different words collapse together: university / universe English gain is modest Typically a small but real improvement for English Lemmatization gives similar gains with real- word terms • Arabic: light stemmers (strip common prefixes/suffixes) usually beat aggressive root extraction; evaluate both on your collection. • Always measure: run the same queries with and without stemming and compare MAP or nDCG, not just examples."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 18,
+        "text": "Walid Magdy, TTDS 2017/2018 • Irregular verbs: • saw →see • went →go • Different spellings • colour vs. color • tokenisation vs. tokenization • Television vs. TV Stemming Limitation"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 19,
+        "text": "Lemmatization • Lemmatization makes different forms of the same word behave like one word. It need to identify POS of word at first. • If someone searches for woodchucks, we still want results that say woodchuck. • In languages like Polish, the same place name (e.g., Warszawa) appears with many endings depending on grammar, so we want to treat them as the same place. • What lemmatization produces: It converts words to their base form (lemma). • am, are, is → be • dinner, dinners → dinner • Sentence example: He is reading detective stories → He be read detective story"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 20,
+        "text": "LEMMATIZATION: HOW IT WORKS Lecture 3 · Text processing · updated with 2025–26 course material Dictionary-based lemmatizer 1. POS-tag the word (verb, noun…) 2. Look it up in the dictionary 3. Check the exception list (ate → eat) 4. Apply suffix rules 5. Fallback: keep the word as is Tools: WordNet lemmatizer, spaCy Word Lemma Note saw (verb) see needs POS saw (noun) saw same form, other lemma stories story Porter stem: stori discovered discover Porter stem: discov had have irregular verb • In a sentence: He is reading detective stories → he be read detective story • Trade-off: real words and fewer false matches than stemming, but slower and dependent on POS tags and a dictionary for each language."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 21,
+        "text": "POS TAGGING • POS tagging assigns grammatical labels (e.g., noun, verb, adjective) to each word in the text. This step is useful for tasks like syntactic analysis and information extraction. • POS taggers use statistical models of text to predict syntactic tags of words. • Example tags: • NN (singular noun), NNS (plural noun), VB (verb), VBD (verb, past tense), VBN (verb, past participle), IN (preposition), JJ (adjective), CC (conjunction, e.g., “and”, “or”), PRP (pronoun), and MD (modal auxiliary, e.g., “can”, “will”)."
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 22,
+        "text": "POS TAGGING EXAMPLE Lecture 3 · Text processing · updated with 2025–26 course material Each word gets one grammatical label from its context (Penn Treebank tags): He PRP pronoun is VBZ verb, 3rd sing. reading VBG verb, gerund detective NN noun stories NNS plural noun Why it is hard: ambiguity • “I run daily” (verb) vs. “a morning run” (noun) • “IT” can be a pronoun or a noun (information technology) • The tagger must use the surrounding words Where IR uses it • Lemmatization needs the POS (saw → see or saw) • Smarter stop-word filtering by tag • Noun phrases as index terms (e.g. DT? JJ* NN) • Question analysis and named entities"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 24,
+        "text": "Walid Magdy, TTDS 2017/2018 • Text pre-processing before IR: • Tokenisation →Stopping →Stemming"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 25,
+        "text": "TOOLBOX AND A QUICK EXPERIMENT Lecture 3 · Text processing · updated with 2025–26 course material • NLTK: tokenizers, Porter/Snowball/Lancaster, WordNet • spaCy: tokenizer, lemmatizer, POS, NER • Hugging Face tokenizers: BPE, WordPiece • Lucene / Elasticsearch: configurable analyzers • Snowball: stemmers for many languages from nltk.stem import PorterStemmer ps = PorterStemmer() for w in ['organises','stories','discovered']: print(w, ps.stem(w)) # organises organis # stories stori # discovered discov from transformers import AutoTokenizer tok = AutoTokenizer.from_pretrained( 'bert-base-uncased') print(tok.tokenize('tokenisation')) Try it: run both snippets on a few of your own words. Which ones does Porter turn into non-words, and where does the subword tokenizer split?"
+    },
+    {
+        "source": "03 lec_Text_transformation.pdf",
+        "page": 26,
+        "text": "ASSIGNMENT 2 • Given text collection (text corpus-kaggle) (50-100 documents), compute the percentage of stop words in this collection. • Compare Porter, Snowball and Lancaster: vocabulary size after stemming, plus examples for false negative and false positive for each stemmer."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 1,
+        "text": "Information Storage and Retrieval CS418 Lecture 4 Data acquisition / web Crawling Dr. Ebtsam AbdelHakam Computer Science Dept. Minia University"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 2,
+        "text": "Indexing Process"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 3,
+        "text": "Search engine"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 4,
+        "text": "Web Crawler • Web crawling is the process by which we gather pages from the Web, in order to index them and support a search engine. • Crawlers use the link structure that interconnects pages. • Many names for Crawler, Spider, Robot (or bot) or Web agent."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 5,
+        "text": "Why Crawling Is Challenging Adapted from CS6200 Information Retrieval, Northeastern University (D. Smith) 1 The Web is huge It is constantly growing, so a crawler can only ever see and keep part of it. 2 Not under our control Web servers belong to other people, not to the search engine provider. The crawler must live by their rules. 3 Changing Content Pages are added, deleted and modified all the time, so a crawled copy goes stale. 4 Network Errors and Failures DNS failures, timeouts, server crashes, and connection resets are common. Robust retry logic and timeouts are required."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 6,
+        "text": "Retrieving Web Pages: The URL Adapted from CS6200 Information Retrieval, Northeastern University (D. Smith) • Every page has a unique uniform resource locator (URL). • Pages are stored on web servers that use HTTP to exchange information with client software, such as a crawler. http://www.cs.umass.edu/csinfo/people.html http scheme Which protocol to speak www.cs.umass.edu hostname Which server to contact (via DNS) /csinfo/people.html resource Which page to ask that server for"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 7,
+        "text": "Retrieving Web Pages: From URL to Page Adapted from CS6200 Information Retrieval, Northeastern University (D. Smith) 1 DNS lookup The crawler asks a domain name system (DNS) server to translate the hostname into an IP address. 2 Connect It then tries to connect to the server host using a specific port. 3 HTTP request After connecting, it sends an HTTP request for the page, usually a GET request. 4 Response The server returns the page. The crawler stores it and parses it for links. Crawlers spend much of their time waiting for responses. This is why they fetch many pages at once with threads (later in this lecture)."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 8,
+        "text": "Retrieving Web Pages: From URL to Page"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 9,
+        "text": "Crawler Architecture"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 10,
+        "text": "Web Crawler Steps 1. Starts with a set of seeds, which are a set of URLs given to it as parameters 2. Seeds are added to a URL request queue 3. Crawler starts fetching pages from the request queue 4. Downloaded pages are parsed to find link tags that might contain other useful URLs to fetch 5. New URLs added to the crawler’s request queue, or frontier 6. Continue until no more new URLs or disk full (stop criteria)"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 11,
+        "text": "Web Crawler Steps"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 12,
+        "text": "Obtaining Seeds URLs • It’s important to choose the right sites to initialize your frontier. A simple baseline approach is to start with the sites in an Internet directory, such as https://dmoz-odp.org/ • DMOZ (Open Directory Project) was a human-edited directory of websites organized into categories, such as Science, Education, and Computers. • This was a useful baseline because the directory provided a starting set of websites organized by topic"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 13,
+        "text": "Web Crawler Architecture"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 14,
+        "text": "The Web is a graph"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 15,
+        "text": "Traversal Strategies of Web Crawlers • A web crawler may discover millions of URLs, but it cannot visit all of them at once. A traversal strategy determines the order in which the crawler visits URLs stored in its URL frontier. • The two fundamental traversal strategies are Breadth-First Search (BFS) and Depth-First Search (DFS). 1. Breadth-First Search (BFS) BFS visits pages level by level. It visits all pages directly linked from the starting page before moving to pages linked from those pages. Example traversal order: A → B → C → D → E → F → G → H - The crawler visits nearby pages first. - It typically uses a FIFO queue (First In, First Out). - It is useful when we want to explore pages close to the seed URLs before going deeper into the Web."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 16,
+        "text": "Traversal Strategies of Web Crawlers 2. Depth-First Search (DFS) DFS follows one path as deeply as possible before returning to explore other paths. Example traversal order: A → B → E → I → C → F → D → G The crawler explores one branch deeply before switching to another. It typically uses a LIFO stack (Last In, First Out) or recursion. It may explore deep sections of a website while leaving other nearby pages unvisited for longer."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 17,
+        "text": "A multi-threaded crawler is a web crawler that uses multiple threads to fetch web pages concurrently, rather than sequentially. This means it can download and process many URLs at once, speeding up the crawling process significantly."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 18,
+        "text": "Distributed Crawling Adapted from CS6200 Information Retrieval, Northeastern University (D. Smith) Why use many computers? • Reduces the number of sites each crawler has to remember. • Reduces the computing resources required. • Load balance between crawlers. A hash function assigns URLs to crawling computers. Compute it on the host part of each URL, so all pages of one host go to the same crawler. Where K is the total number of computers/machines. K=3 URLs found while parsing hash( host ) mod k Crawler 1 hosts with hash = 0 Crawler 2 hosts with hash = 1 Crawler 3 hosts with hash = 2 k = number of crawling computers"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 19,
+        "text": "Classification of web crawlers According to their different characteristics, crawlers can be divided into: 1- generic web crawlers 2- focused web crawlers"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 20,
+        "text": "Generic web crawler Generic web crawlers (traditional crawlers). Traditional crawlers grab all documents and links related to the topic. Generic web crawlers retrieve a large number of pages from various fields. For example, Google's PageRank algorithm returns pages conforming to search criteria from 25 billion documents on the network [6]."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 21,
+        "text": "Focused Crawling • Attempts to download only those pages that are about a particular topic – used by vertical search applications • Rely on the fact that pages about a topic tend to have links to other pages on the same topic – popular pages for a topic are typically used as seeds • Crawler uses text classifier to decide whether a page is on topic. • It Sort URLs frontier based on similarity to the target topic."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 22,
+        "text": "Vertical Search engines • Vertical Search engines focus on a particular domain of information. • The primary difference between vertical and general search engines is the set of documents they crawl. • Vertical Search engines typically use what are known as topical crawlers. CiteSeerX is an academic search engine and digital library focused on scientific literature, particularly in computer and information sciences. It helps researchers find research papers and explore their citations."
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 23,
+        "text": "Deep Web: Three Broad Categories Adapted from CS6200 Information Retrieval, Northeastern University (D. Smith) Sites that are difficult for a crawler to find are called the deep (or hidden) Web. It is much larger than the conventional Web. Private sites No incoming links, or they require logging in with a valid account. e.g., web mail, online banking Form results Sites that can be reached only after entering some data into a form. e.g., a flight search or library catalogue Scripted pages Dynamically generated pages, that use JavaScript, Flash, or another client-side language to generate links e.g., content loaded by AJAX"
+    },
+    {
+        "source": "04 lec_Web_Crawling-part1.pdf",
+        "page": 24,
+        "text": "Assignment 3 What is difference between web scraping and web crawling? (Crawling Distribution based on hash value mod K) Example to explain how to compute Hash Value of Hostname then distribute it for k=3 crawlers."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 1,
+        "text": "Information Storage and Retrieval CS418 Lecture 5 Data acquisition / web Crawling Dr. Ebtsam AbdelHakam Computer Science Dept. Minia University"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 2,
+        "text": "Indexing Process"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 3,
+        "text": "Crawling issues • A good crawler will balance several factors: 1. Coverage: Pages should be selected to maximize the number of distinct high-quality pages. 2. Freshness: Recrawl pages with a frequency that approximates the rate of change of that page. 3. Politeness: Successive requests to the same domain are not frequent, and the site owners’ crawler policies are respected. 4. Robustness: crawler should handle errors, traps and network failures."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 4,
+        "text": "Coverage Coverage is the fraction of available content you’ve crawled. Challenges include: - A crawler should prioritize crawling high-quality content to better answer user queries. The Internet contains a lot of spam, redundant information. • Discovering new pages and web sites as they appear online. • Duplicate site detection, so you don’t waste time re- crawling content you already have."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 5,
+        "text": "Freshness Coverage is often at odds with freshness. Freshness is the recency of the content in your index. If a page you’ve already crawled changes, you’d like to re-index it. Challenges include: • Making sure your search engine provides good results for breaking news. • Identifying the pages or sites which tend to be updated often. • Balancing your limited crawling resources between new sites (coverage) and updated sites (freshness)"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 6,
+        "text": "Checking for Changes with HTTP HEAD"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 7,
+        "text": "Checking for Changes with Sitemaps • A sitemap is an XML (or text) file that lists the URLs of a website. It helps search engines and crawlers discover and understand a site's structure efficiently. • Sitemaps contain data about those URLs, such as modification time and modification frequency. 1. Generated by web server administrators 2. Tells crawler about pages it might not otherwise find 3. Gives crawler a hint about when to check a page for change"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 8,
+        "text": "Sitemap Example: Sitemap: https://example.com/sitemap.xml"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 9,
+        "text": "Politeness Crawling the web consumes resources on the servers we’re visiting. Politeness is a set of policies a well-behaved crawler should obey in order to be respectful of those resources. Politeness policies: • Requests to the same domain should be made with a reasonable delay. • The total bandwidth consumed from a single site should be limited. • Site owners’ preferences, expressed by files such as robots.txt, should be respected."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 10,
+        "text": "Controlling Crawling • Even crawling a site slowly will anger some web server administrators, who object to any copying of their data. • Web site administrators can express their crawling preferences by hosting a page at /robots.txt. Every crawler should honor these preferences"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 11,
+        "text": "Crawler robustness A robust crawler is one that can: 1. Can Avoid spider traps: some sites respond with data crafted to confuse, crash, or mislead a crawler, such as spider traps (generators of web pages that mislead crawlers in a particular domain/site). As a result, the crawler may continue visiting new URLs without discovering useful new content. 2. Can recover from errors, continue operating under network or content failures, and 3. Can adapt to web changes without crashing or losing data."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 14,
+        "text": "Part 3 From Crawled Pages to Documents Conversion, character encoding, storage, duplicate detection and noise removal"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 15,
+        "text": "After the Crawl: Preparing Documents before indexing"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 16,
+        "text": "Conversion Text is stored in hundreds of incompatible file formats. Other file types matter too, such as PowerPoint and Excel. raw text RTF HTML XML Word ODF PDF PowerPoint Excel Conversion tool Tagged text HTML or XML The converter keeps some important formatting (headings, links, lists) as tags, while dropping the rest."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 17,
+        "text": "Detecting Duplicates 30% of pages in a large crawl are exact or near duplicates of pages in the other 70% Duplication Sources copies, versions, plagiarism, spam, mirror sites 1. Exact duplicates: checksums A value computed from the content, e.g. the sum of the bytes. Exact duplicate detection is relying on checksums for rapid detection. 2. Near-duplicates: a threshold D1 is a near-duplicate of D2 if a similarity measure passes a threshold, e.g. more than 90% of the words are the same."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 18,
+        "text": "Fingerprints for Near-Duplicates 1. Parse the document into words; drop punctuation and HTML tags. 2. Group words into overlapping n-grams. 3. Select some n-grams to represent the document. 4. Hash the selected n-grams. 5. Store the hash values, typically in an inverted index. 6. Compare documents by the overlap of their fingerprints. Original text Tropical fish include fish found in tropical environments around the world, including both freshwater and salt water species. 3-grams (16 in total) tropical fish include, fish include fish, include fish found, fish found in, found in tropical, …, salt water species Hash values 938 664 463 822 492 798 78 969 143 236 913 908 694 553 870 779 Keep values that are n mod 4= 0: 664 492 236 908. This is the document's fingerprint."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 19,
+        "text": "Simhash Simhash combines word-based similarity with the efficiency of hashing. Pages with similar content get fingerprints that share most bits. 1. Turn the document into words with weights (their frequency). 2. Hash each word to a b-bit value. 3. Keep a vector V of b numbers. For each word, add its weight where the hash bit is 1 and subtract it where the bit is 0. 4. Fingerprint bit i = 1 if V[i] > 0, otherwise 0. 5. Compare documents by the overlap of their fingerprints Example with 8-bit hashes (13 words) word weight 8-bit hash tropical 2 01100001 fish 2 10101011 include 1 11100110 found 1 00011110 ... (9 more words, weight 1) V = [ 1, -5, 9, -9, 3, 1, 3, 3 ] fingerprint = 1 0 1 0 1 1 1 1"
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 22,
+        "text": "Removing Noise: Finding the Content header and navigation menu main text content block ads links and footer Noise removal in web crawling means extracting the main content of a web page while ignoring unrelated elements, such as advertisements, navigation menus, and footers. 1. How do we remove noise? Consider a news webpage containing: Header: Website logo and navigation links. Advertisements: Promotional text and images. Main content: The actual news article. Footer: Contact information and links to other pages."
+    },
+    {
+        "source": "05 lec_Web_Crawling-part2.pdf",
+        "page": 23,
+        "text": "Assignment [4] Apply Check Sum, Fingerprint, SimHash duplication detection methods to 10 text files. - Write code - Record and Discuss results by steps for each method."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 1,
+        "text": "Information Storage and Retrieval (CS418) Lecture 6 Index Construction Dr. Ebtsam AbdelHakam Computer Science Dept. Minia University"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 2,
+        "text": "Walid Magdy, TTDS 2017/2018 Indexing Process Documents acquisition Text transformation Index creation A System and ……….. …………M…e…th…od for …………………… …………………………………… …………………………………… …………………………………… Document data store Index what data do we want? format conversion. international? which part contains “meaning”? word units? stopping? stemming? web-crawling provider feeds RSS “feeds” desktop/email document →unique ID what can you store? disk space? rights? compression? a lookup table for quickly finding all docs containing a word © Addison Wesley, 2008"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 3,
+        "text": "Indexing process It is a critical step in building a search engine or any information retrieval system. It involves organizing and structuring data (e.g., text, documents, or web pages) to enable fast and efficient searching. Users can’t find you unless you’re in the index. How to add your website to Google index? (Assignment) The purpose of storing an index is to optimize speed and performance in finding relevant documents for a search query. For example, while an index of 10,000 documents can be queried within milliseconds, a sequential scan of every word in 10,000 large documents could take hours."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 4,
+        "text": "Index Creation • Index common representations: 1. Term document Matrix 2. Forward Index. 3. Inverted Index."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 5,
+        "text": "Term-Document Matrix"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 6,
+        "text": "Forward index Forward Index: Key is the document, value is a list of terms and term positions. Easiest for the crawler to build. - The rationale behind developing a forward index is that as documents are parsed, it is better to intermediately store the words per document. - The forward index is sorted to transform it to an inverted index. - The forward index is essentially a list of pairs consisting of a document and a word, collated by the document."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 7,
+        "text": "Inverted index • Inverted Index: Key is a term, value is a list of documents and term positions. Provides faster processing at query time. • This index can only determine whether a word exists within a particular document, since it stores no information regarding the frequency and position of the word; it is therefore considered to be a boolean index. • Such an index determines which documents match a query but does not rank matched documents."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 9,
+        "text": "From Matrix to Inverted Index Sources: Manning, Raghavan & Schütze, Introduction to Information Retrieval (Stanford NLP), ch. 1 and 4 Keep only the 1s: each row of the matrix becomes a list of document numbers. d1 d2 d3 d4 d5 d6 Brutus 1 1 0 1 0 0 Caesar 1 1 0 1 1 1 Calpurnia 0 1 0 0 0 0 Brutus →1, 2, 4 Caesar →1, 2, 4, 5, 6 Calpurnia →2 d1 Antony and Cleopatra, d2 Julius Caesar, d3 The Tempest, d4 Hamlet, d5 Othello, d6 Macbeth"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 10,
+        "text": "Inverted Index Data Structure term (t) document id (d), e.g. “Brutus” occurs in d=1, 2, 4... Importantly, it’s sorted list"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 11,
+        "text": "Inverted Index 11 • Each index term is associated with an inverted list – Contains lists of documents, or lists of word occurrences in documents, and other information – Each entry is called a posting – The part of the posting that refers to a specific document or location is called a pointer – Each document in the collection is given a unique number – Lists are usually document-ordered (sorted by document number)"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 12,
+        "text": "Inverted index We need variable-size postings lists On disk, a continuous run of postings is normal and best In memory, can use linked lists or variable length arrays Some tradeoffs in size/ease of insertion 12 Dictionary Postings Sorted by docID (more later on why). Posting Sec. 1.2 Brutus Calpurnia Caesar 1 2 4 5 6 16 57 132 1 2 4 11 31 45 173 2 31 174 54101"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 13,
+        "text": "Example “Collection”"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 14,
+        "text": "Simple Inverted Index"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 15,
+        "text": "Inverted Index with counts • supports better ranking algorithms"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 16,
+        "text": "Inverted Index with positions • supports proximity matches"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 17,
+        "text": "Proximity Matches • Matching phrases or words within a window – e.g., \"tropical fish\", or “find tropical within 5 words of fish” • Word positions in inverted lists make these types of query features efficient – e.g.,"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 18,
+        "text": "Proximity Search: A Linear Merge Adapted from CS6200 Information Retrieval, Northeastern University (G. Amor), IR5 Index Construction Positions are stored in sorted order, so two lists can be walked together in one pass. Example text: tropical(1) fish(2) include(3) fish(4) found(5) in(6) tropical(7) environments(8) … tropical → positions 1, 7 fish → positions 2, 4 Query Condition Matches “tropical fish” pos(fish) − pos(tropical) = 1 (1, 2) #5(tropical, fish) |pos(fish) − pos(tropical)| < 5 (1,2) (1,4) (7,4) 1. Find documents that contain both terms (merge the docID lists). 2. In each, keep one pointer per position list. 3. Test the condition, then advance the pointer at the smaller position. Positions make phrase and “within k words” queries efficient. The cost is a bigger index than docIDs alone."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 19,
+        "text": "Phrases: Bigram vs. Positional Index Adapted from CS6200 Information Retrieval, Northeastern University (G. Amor), IR5 Index Construction Query: to be or not to be. All four terms (to, be, or, not) are very common, so their positional lists are long to merge. Bigram (biword) index • Each word pair is a dictionary term, e.g. “tropical fish” →docs. • Index blow-up: a much bigger dictionary. • False positives for phrases longer than two words. • Cannot answer #4(tropical, fish). Positional index • Smaller index. • Handles any phrase length and proximity windows. • Merging long positional lists is slow for very common words. Combine them: give frequent phrases such as “Michael Jackson” or “The Who” their own postings in Bigram index, and use the positional index for everything else."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 21,
+        "text": "Inverted Index with Scores Adapted from CS6200 Information Retrieval, Northeastern University (G. Amor), IR5 Index Construction Indexes exist to support ranking, so the postings can store a pre-computed score per document instead of raw counts. Example scores are illustrative. docID order score order d1 3.6 d2 1.1 d3 2.2 d4 2.9 d1 3.6 d4 2.9 d3 2.2 d2 1.1 fish →(docID : score) Why it helps, and why it limits • Faster: no scoring work at query time. • Less flexible: the scoring function and its parameters are fixed when the index is built, and scores go stale as collection statistics change. Score-ordered lists • The engine reads only the top of each list, where the best documents are. • Very efficient for single-word queries. • Multi-term queries are harder: lists are no longer in docID order for a simple merge."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 22,
+        "text": "• Documents have structure: a title, headings, paragraphs, an author, links. A plain inverted index only says “term t occurs in document d.” • Fields and extents let the index also record where in the document’s structure the term occurs. • A match in a title is usually worth more than a match in a footnote, so ranking and structured queries both need that information."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 23,
+        "text": "At query time, combine the word’s position list with the extent list."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 26,
+        "text": "Index types Type Maps Used For Example Inverted Index Term → Docs Full-text search “cat” → D1, D2 Forward Index Doc → Terms Building inverted index D1 → [cat, dog] Positional Index Term → (Doc, Position) Phrase search “cat” @ pos [2,17] Biword Index Phrase → Docs Phrase search “deep learning” → D2 Fielded Index Field → Terms Structured search title:“AI” Metadata Index Metadata → Docs Filtering date > 2023 Spatial Index Coordinates → Objects Map search “near me” Hybrid Index Combined Complex multi-type search “AI papers near Egypt”"
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 27,
+        "text": "Lexicon and Inverted File Source: CS6200 IR5 (Northeastern Univ.); illustrative numbers The lexicon (vocabulary) maps each term to where its list sits in the inverted file, a single file that stores the lists together for efficient disk reads. term df offset length Brutus 8 0 32 Caesar 8 32 32 Calpurnia 4 64 16 In memory: a hash table, or a B-tree for very large vocabularies. inverted file on disk (bytes) Brutus: docIDs … Caesar: docIDs … Calpurnia: docIDs … Assumes 4-byte docIDs; df = number of documents containing the term. One lookup, one read Find the term in the lexicon, seek to its offset, and read exactly length bytes. The same structure holds counts and positions if the postings include them."
+    },
+    {
+        "source": "06 lec_Index_Construction.pdf",
+        "page": 28,
+        "text": "How to add your website to Google index? (Assignment)"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 1,
+        "text": "CS418 Lecture 7 Evaluation measures Dr.Ebtsam AbdelHkam"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 2,
+        "text": "Query Process – Evaluation system Centered"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 3,
+        "text": "IR Evaluation • The things we want to evaluate are often subjective, so it’s frequently not possible to define a “correct answer.” • Most IR evaluation is comparative: “Is system A or system B better?”"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 5,
+        "text": "CranField paradigm"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 10,
+        "text": "➡A better list contains more relevant documents But what does “relevant” mean and how can we measure it?"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 11,
+        "text": "Set –based measures"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 12,
+        "text": "Recall Recall is the fraction of the relevant documents that are successfully retrieved. Relevant Non-Relevant Non-Relevant Relevant Non-Relevant List A Relevant = 10 Retrieved =5 Recall = 2 10 Precision 2 Prec = 5 Precision is the fraction of retrieved documents that are relevant to the query"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 13,
+        "text": "Trade off between P & R"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 14,
+        "text": "F Measure The F Measure is one way to combine precision and recall into a single value. • F1 is the harmonic mean of precision and recall. • This heavily penalizes low precision and low recall. Its value is closer to whichever is smaller. • F-measure that combines precision and recall is the harmonic mean of precision and recall, the traditional F- measure or balanced F-score:"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 16,
+        "text": "➡A better list contains more relevant documents ➡A better list has relevant documents closer to the top"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 17,
+        "text": "Ranked based measures: Recall@k and P@k"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 18,
+        "text": "Relevant Non-Relevant Non-Relevant Relevant Non-Relevant List A Relevant = 10 Retrieved =5 Recall = 2 10 1 recall@ 3 = 10 Recall@K is almost identical, but truncates your list to the top K elements first. Precision@K truncates your list to the top K elements. 2 Prec = 5 1 Prec @ 3 = 3"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 19,
+        "text": "Multiple Queries Binary Relevance | Graded Relevance | Multiple Queries Test Collections | Ranking for Web Search"
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 20,
+        "text": "Using Multiple Queries • It isn’t usually fair to compare system performance on a single query. What if the better system just got lucky? • Instead, we commonly run both systems on a collection of different queries and compare metric values across all queries. ➡Individual queries can still be useful. Look for distinctive queries: a system’s best or worst query, the queries for which the overall worse system beats the overall better system, etc."
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 21,
+        "text": "AP & MAP measures • One common way to combine information across queries is simply to take the mean of the metric over the queries. • Mean Average Precision (MAP) is the average AP value for a system across many queries. ➡This is one of the most popular evaluation metrics when using binary relevance."
+    },
+    {
+        "source": "07 -Lect evaluation measures.pdf",
+        "page": 25,
+        "text": "Compute the Mean Average Precision"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 1,
+        "text": "IS418 Lecture 8 Ranking models • Dr.Ebtsam AbdelHakam"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 3,
+        "text": "Ranking Models • Information Retrieval (IR) ranking models are mathematical and statistical frameworks used to estimate the relevance of documents with respect to a user query. • The output of these models is a ranked list of documents ordered by decreasing estimated usefulness."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 4,
+        "text": "Retrieval Model Types • Simple models • Boolean retrieval • Vector Space model • Probabilistic Models • BM25 • Language models • Combining evidence • Inference networks • Learning to Rank"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 5,
+        "text": "Boolean Retrieval model • The Boolean model represents documents and queries using sets of terms and Boolean operators (AND, OR, NOT). • A document is retrieved only if it satisfies the query expression exactly."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 9,
+        "text": "Solved Exercise Question. Using the incidence matrix above, evaluate this query” likes AND (wink OR pink) AND NOT thing”. Solution. likes = 11111, wink = 10001, pink = 00011, thing = 00100. wink OR pink = 10001 OR 00011 = 10011. NOT thing = 11011. likes AND (wink OR pink) AND NOT thing = 11111 AND 10011 AND 11011 = 10011. Answer: d1, d4, d5. exactly match"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 11,
+        "text": "Complexity: If the list lengths are x and y, the merge takes O(x+y) operations."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 12,
+        "text": "Disadvantages of"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 13,
+        "text": "Boolean model limitations Key limitations: 1. Absence of ranking, results are binary (relevant or not). 2. Doesn’t support partial matching or term weighting. 3. strict matching, leading to low recall."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 14,
+        "text": "Vector Space Model • Each document and query is represented as a vector in an n-dimensional space, where n is the number of unique terms in the corpus. • - Each vector consists of weights assigned to terms, typically using TF-IDF (Term Frequency-Inverse Document Frequency). 1- Representing Documents and Queries as Vectors • The similarity between a document d and a query q is calculated using the cosine similarity formula. 2- Computing Cosine Similarity"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 15,
+        "text": "Vector Space Model • 3-d pictures useful, but can be misleading for high-dimensional space"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 16,
+        "text": "Vector Space Model • Documents ranked by distance between points representing query and documents – Cosine Similarity measure."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 17,
+        "text": "Cosine Similarity – Consider two documents D1, D2 and a query Q • D1 = (0.5, 0.8, 0.3), D2 = (0.9, 0.4, 0.2), Q = (1.5,1.0, 0)"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 18,
+        "text": "Cosine ranking with term counts Question. Rank them for the query “pink ink” using the Vector Space Model with raw term counts as document weights and 1 for each query term. Step 1: generate matrix Vector of “pink ink” : q = (1, 1, 0, 0, 0, 0)"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 19,
+        "text": "Step 2: compute cosine similarity with query Q = (1, 1, 0, 0, 0, 0) D4 = (1 , 1 , 0 , 1 , 0 , 1 ) Q = (1 , 1 , 0 , 0 , 0 , 0 )"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 20,
+        "text": "If we Compare the result of VSM with Boolean for the same query “pink ink”. Using Boolean “pink AND ink” returns {d4, d5} as unordered sets. While VSM return d4, d5 , d3 ordered, so a larger share of it is about the query."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 21,
+        "text": "Vector Space Model Advantages 1.- Simple computational framework for ranking Any similarity measure or term weighting scheme could be used - Supports Ranked Retrieval – Unlike Boolean models, it ranks documents based on similarity. - Handles Partial Matching – Can retrieve relevant documents even if they don’t contain all query terms. Disadvantages - Assumption of term independence - High Dimensionality – Large vocabularies result in high- dimensional vectors. - Computationally Expensive – Calculating cosine similarity for large datasets is costly"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 22,
+        "text": "Term weighting Scheme – Consider two documents D1, D2 and a query Q • D1 = (0.5, 0.8, 0.3), D2 = (0.9, 0.4, 0.2), Q = (1.5,1.0, 0) Weights • Term weighting is the assignment of numerical values to terms that represent their importance in a document in order to improve retrieval effectiveness. • Term weighting schemes determine how important a term is within: 1. a document, and 2. the entire document collection. • The goal is to give higher weight to terms that help distinguish relevant documents from irrelevant ones."
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 23,
+        "text": "TFIDF Term Weights scheme – TFIDF:"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 24,
+        "text": "TFIDF Term Weights scheme – (TF) Term frequency weight measures importance in document: – Where is the total frequency of all terms in a document d The weight of a term that occurs in a document is simply proportional to the term frequency. = Doc. Length"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 25,
+        "text": "TFIDF Term Weights scheme – (IDF) Inverse document frequency measures importance in collection: – Where N is the total number of documents in corpus D N = |D| – nt is number of documents where term t appear 𝑖𝑑𝑓𝑡, 𝐷= log 𝑁 𝑛𝑡"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 26,
+        "text": "Question. Collection of N = 3 documents (stop word “for” removed). Compute the TF-IDF weights and rank the documents for the query “ranking models”. • D1: information retrieval ranking models • D2: ranking models for web search ranking • D3: web search engines"
+    },
+    {
+        "source": "08 -Lect ranking Models.pdf",
+        "page": 32,
+        "text": "Assignment • Probabilistic Models • BM25 • Language models • Combining evidence • Learning to Rank"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 1,
+        "text": "Information Storage and Retrieval CS418 Dr. Ebtsam AbdelHakam Computer Science Dept. Minia University"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 2,
+        "text": "I S 4 1 8 · W E E K 1 Course Learning Outcomes By the end of this course, you will be able to: K Knowledge & Understanding • Explain IR system architectures, search-engine technology, crawling & indexing • Describe vector representations, ANN search, embeddings & transformer-based semantic IR I Intellectual Skills • Apply Boolean, Vector Space & Probabilistic retrieval models • Compare IR models by their principles and retrieval effectiveness P Practical Skills • Implement an IR system: indexing, query processing, ranking • Apply text representation & retrieval techniques to large collections T Transferable Skills • Use IR evaluation measures to assess retrieval effectiveness • Apply web search, crawling, link analysis & ranking to real tasks"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 3,
+        "text": "I S 4 1 8 · C O U R S E M A P Course Roadmap — 12 Weeks W1 Introduction to Information Retrieval field W2 Search Engine Components — Part 1 W3 Search Engine Components — Part 2 W4 Ranking Models W5 Web Crawling W6 Text Pre-Processing W7 Text Indexing W8 Query Processing W9 IR Evaluation Metrics W10 Link Analysis W11 Query Spelling Correction W12 RAG Systems & Vector Databases We are here — Week 1 sets up the vocabulary and questions the rest of the course answers."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 4,
+        "text": "I S 4 1 8 · R E S O U R C E S Textbook & Learning Resources 1 Main Reference Introduction to Information Retrieval Christopher D. Manning, Prabhakar Raghavan & Hinrich Schütze — Cambridge University Press, 2008/2009. Free online edition from Stanford NLP. 2 Other Reference Sanderson, M. (2010) — review of Manning, Raghavan & Schütze, Introduction to Information Retrieval. Natural Language Engineering, 16(1), 100–103. 3 Course Materials PowerPoint slides and lecture notes for every week, distributed via the course learning platform."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 5,
+        "text": "I S 4 1 8 · G R A D I N G Assessment & Grading Assessment Method Timing Weight Mid Exam Week 8 10% Assignments + Attendance (at least 10 lec.) ---- 10% Final Practical Exam Week 14 10% Final Oral Exam Week 14 10% Final Written Exam Week 16 60% 10% 10% 10% 10% 60% Grade Weighting Mid Exam Assignments Practical Oral Final Written"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 6,
+        "text": "IS418 · WEEK 1 Lecture 1's Agenda 1 What is Information Retrieval? 2 Information need vs. query — and the gap between them 3 Real-world IR examples & applications 4 IR vs. Databases 5 Relevance, and a first look at retrieval models 6 Types of information needs: informational, navigational, transactional 7 Where this course is headed"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 7,
+        "text": "N E W Why Study Information Retrieval? 1 Powers the Modern Internet Search, e-commerce, streaming & social feeds all run on IR — the invisible infrastructure behind daily digital life. 2 Underlies Today's AI LLM assistants (ChatGPT, Perplexity) rely on RAG: retrieve real documents, then generate grounded answers. 3 Bridges Major CS Fields Sits at the intersection of NLP, databases, machine learning, and distributed systems. 4 A Timeless Problem “How do I find what I need?” resurfaces with every generation of technology — from library catalogs to vector databases."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 8,
+        "text": "What is Information Retrieval? GERARD SALTON · 1968 · IR PIONEER Information retrieval is a field concerned with the structure, analysis, storage, searching & retrieval of information. MANNING, RAGHAVAN & SCHÜTZE · 2009 · YOUR TEXTBOOK The task of finding unstructured material — usually text — that satisfies a user's information need within a large stored collection."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 9,
+        "text": "Information retrieval intro. • An information retrieval process begins when a user enters a query into the system. • Queries are formal statements of information needs, for example search strings in web search engines. • In information retrieval a query does not uniquely identify a single object in the collection. • Instead, several objects may match the query, perhaps with different degrees of relevancy."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 10,
+        "text": "query vs. Information Needs • What is the difference between an information need and a query? • Information needs: is the user’s actual requirement for information — what they really want to know. • Information need: Abstract, often in the user’s mind. • A student wants to learn “the causes of climate change.” (need) • A query is a set of terms and words the user submit to search engine to find the information that they need. • Query: Concrete, written (keywords, natural language, SQL, etc.). • Example: Student types: “climate change causes” into Google. (query)."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 11,
+        "text": "QUERY: NullPointer Exception randomize() FastMath INFO NEED: I need to understand why I’m getting a NullPointer Exception when calling randomize() in the FastMath library Web documents that may be relevant Information need VS. Query"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 12,
+        "text": "Gap between query and information need • When people search for information, there is often a mismatch between what they really want (information need) and what they type into the system (query). • Because: Using not common words, limited knowledge (language/topic). • Good Information Retrieval systems try to bridge this gap by interpreting the query more intelligently."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 13,
+        "text": "Information Retrieval General applications • Digital libraries: is a collection of digital resources (such as e-books, research papers, images, videos, audio, and datasets) that are organized, stored, and made accessible through computers and the internet. (Google Books) • Media search: Image retrieval, Music retrieval, Video retrieval • Web Search engines: Example: Google, Bing, Yahoo. IR is the backbone of search engines, helping users find relevant web pages among billions of documents. • Social Media: Example: Twitter, Facebook, YouTube. IR helps filter posts, rank feeds, recommend videos, and detect spam. • Enterprise Search: Companies use IR to find documents, emails, and reports within large internal databases. Example: Microsoft SharePoint search. • Question Answering Systems & Chatbots: Example: Siri, Alexa, ChatGPT. Use IR to fetch and present relevant answers from stored knowledge."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 14,
+        "text": "Web general search engine Search"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 15,
+        "text": "Site-specific Search"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 16,
+        "text": "And answering everyday questions http://news.cnet.com/8301-13579_3-57615135-37/siri-battles-google-now-in-new-contest/"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 17,
+        "text": "IR vs. Databases Databases Classic IR Vector / Semantic Data What's retrieved Structured records (tables, rows) Unstructured text, free-form documents Embeddings — numeric vectors of meaning Query type Exact, formally defined (SQL) Keyword / free-text, often imprecise Similarity search (\"find things like this\") Result Exact match, correct in a formal sense Ranked by estimated relevance Ranked by nearest neighbor in vector space Example Student records database Google, Bing web search RAG systems, semantic search, recommender engines"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 18,
+        "text": "Basic Concepts of IR What is relevance? Relevance is the measure of how well a retrieved document (or piece of information) matches the user’s information need. Simple (and simplistic) definition: A relevant document contains the information that a person was looking for when they submitted a query to the search engine. •There Many factors influence a person’s decision about what is relevant: e.g., context, novelty, style. • These factors must be taken into account when designing algorithms for comparing text and ranking documents. • Simply comparing the text of a query with the text of a document and looking for an exact match."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 19,
+        "text": "Retrieval Models: Basic concepts of IR Retrieval Model: is the formal, mathematical definition of relevance — it defines how a document and a query should be represented, and how to compute a relevance score between them. B Boolean Model Documents either match a query or they don't — combined with AND / OR / NOT. \"climate\" AND \"policy\" NOT \"opinion\" V Vector Space Model Documents and queries become weighted term vectors; rank by similarity (e.g. cosine). Closer vectors = more relevant P Probabilistic Model Rank documents by the estimated probability that they are relevant to the query. P(relevant|document,query)"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 20,
+        "text": "Challenges of IR 1. Search evaluation is user-centered • 2. Keyword queries are often poor descriptions of actual information needs. 3. Interaction and context are important for understanding user intent. • Solution: Query refinement techniques such as query expansion, query suggestion, relevance feedback improve ranking"
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 21,
+        "text": "Users and Information Needs • User query needs 1. informational, 2. navigational 3. transactional. • We now explain these categories; it should be clear that some queries will fall in more than one of these categories, while others will fall outside them."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 22,
+        "text": "Users and Information Needs • Informational queries seek general information on a broad topic, such as Covid-19. There is typically not a single web page that contains all the information sought; indeed, users with informational queries typically try to assimilate information from multiple web pages. • Navigational queries seek the website or home page of a single entity that the user has in mind, say Nase airlines. – In such cases, the user's expectation is that the very first search result should be the home page of Nase airlines. The user is not interested in a plethora of documents containing the term Nase airlines. • A transactional query is one that is a prelude to the user performing a transaction on the Web - such as purchasing a product, downloading a file or making a reservation. In such cases, the search engine should return results listing services that provide form interfaces for such transactions."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 23,
+        "text": "How Do We Know It Worked? EFFICIENCY How fast is the system? (response time, speed) EFFECTIVENESS How good are the results? (relevance quality) • Precision — what fraction of the returned results are relevant? • Recall — what fraction of the relevant documents did we actually return? RELEVANT DOCUMENTS RETRIEVED DOCUMENTS The overlap = documents that are both relevant and retrieved — the basis for precision & recall. Full formulas & metrics arrive in Week 9 — IR Evaluation Metrics."
+    },
+    {
+        "source": "IR 01 - Lect_intro.pdf",
+        "page": 24,
+        "text": "Assignment 1 — Evaluating Search Engines TASK Pick 3 search engines (e.g. Google, Bing, DuckDuckGo, or an AI-powered engine such as Perplexity). Run the same set of 5 test queries on each. DELIVERABLE A 2–3 page report comparing result relevance, coverage, and speed across the three engines, with screenshots of your queries. Conclude with your pick for \"best\" search engine for your test queries, and justify the choice using evidence from your comparison."
+    }
+]
