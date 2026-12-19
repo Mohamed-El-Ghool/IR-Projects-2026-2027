@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Search</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7 5 12 12 15 7-3 12-8 12-15V7z' fill='%230d2b33'/%3E%3Ccircle cx='16' cy='15' r='5' fill='none' stroke='%23e8590c' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#051c22; --paper:rgba(8,40,48,.72); --ink:#e8f4f5; --ink2:#8fb3b9; --line:#1d4b55;
+  --teal:#1aa3b0; --teal-d:#6fdbe4; --signal:#ff7a2f; --mark:rgba(255,122,47,.3);
+  color-scheme:dark;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--fog)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;min-height:100vh;
+  background:
+   radial-gradient(ellipse 70% 60% at 88% -8%,rgba(26,163,176,.40),transparent 60%),
+   radial-gradient(ellipse 55% 45% at 0% 105%,rgba(255,122,47,.16),transparent 60%),
+   repeating-radial-gradient(circle at 86% 6%,transparent 0 78px,rgba(111,219,228,.09) 78px 79px),
+   linear-gradient(rgba(111,219,228,.045) 1px,transparent 1px) 0 0/46px 46px,
+   linear-gradient(90deg,rgba(111,219,228,.045) 1px,transparent 1px) 0 0/46px 46px,
+   var(--fog);
+  background-attachment:fixed;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:rgba(5,28,34,.6);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
+.brand svg{width:28px;height:28px}
+.stats{display:flex;gap:22px;font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.stats b{color:var(--ink);font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 230px;gap:30px;align-items:center;padding:46px 0 26px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.2vw,56px);line-height:1.03;letter-spacing:-.025em;margin:0 0 14px;max-width:13em}
+.lead{color:var(--ink2);max-width:34em;margin:0;font-size:16.5px}
+.radar{position:relative;width:210px;height:210px;justify-self:end}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar .sweep{opacity:0;transition:opacity .25s}
+.radar.scanning .sweep{opacity:1;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(111,219,228,.05),0 24px 60px -20px rgba(0,0,0,.6)}
+form{display:flex;gap:10px}
+.field{flex:1;position:relative}
+.field input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:4px;background:rgba(3,20,25,.85);padding:0 16px;font:500 17px var(--body);color:var(--ink);outline:none}
+.field input::placeholder{color:#5f8890;font-weight:400}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,163,176,.25)}
+.go{height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--signal);color:#1c0b02;font:700 15px var(--body);cursor:pointer}
+.go:hover{background:#ff9457}
+.go:disabled{opacity:.55;cursor:wait}
+.reset{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:rgba(3,20,25,.85);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .35s,border-color .15s,color .15s}
+.reset:hover{border-color:var(--signal);color:var(--signal);transform:rotate(-180deg)}
+.reset svg{width:22px;height:22px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.modes button{border:1px solid var(--line);background:transparent;color:var(--ink2);padding:7px 14px;border-radius:999px;font:500 13.5px var(--body);cursor:pointer}
+.modes button:hover{border-color:var(--teal);color:var(--teal-d)}
+.modes button[aria-selected="true"]{background:var(--teal-d);border-color:var(--teal-d);color:#04181d}
+.modehint{margin:10px 2px 0;font-size:13.5px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.chips span{font-size:13px;color:var(--ink2)}
+.chips button{border:0;border-bottom:1.5px dotted var(--teal);background:none;color:var(--teal-d);font:500 13.5px var(--body);padding:2px 0;cursor:pointer}
+.chips button:hover{color:var(--signal);border-color:var(--signal)}
+.hidden{display:none!important}
+
+.status{min-height:26px;margin:22px 2px 8px;font-size:14px;color:var(--ink2);font-family:var(--mono)}
+.status.err{color:#ff8a80}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:54px 1fr 130px;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line)}
+.rank{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:var(--teal-d);opacity:.9}
+.row h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 3px;letter-spacing:-.01em}
+.row a{font-family:var(--mono);font-size:12.5px;color:var(--teal-d);word-break:break-all;text-decoration:none;border-bottom:1px solid transparent}
+.row a:hover{border-color:var(--teal-d)}
+.row p{margin:9px 0 0;color:#b4d0d4;font-size:15px;max-width:68ch}
+mark{background:var(--mark);color:#fff;padding:0 2px;border-radius:2px}
+.score{text-align:right;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.score b{display:block;font-size:20px;font-weight:500;color:var(--signal)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--signal)}
+.empty{padding:34px 4px;color:var(--ink2)}
+footer{padding:36px 0 50px;font-size:12.5px;color:var(--ink2);font-family:var(--mono)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:30px}.radar{display:none}
+  .stats{display:none}
+  form{flex-wrap:wrap}.field{flex-basis:100%}.go{flex:1}
+  .row{grid-template-columns:38px 1fr;gap:12px}.rank{font-size:26px}
+  .score{grid-column:2;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.radar.scanning .sweep{animation:none;opacity:.6}.reset{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7 5 12 12 15 7-3 12-8 12-15V7z" fill="#0b4a53" stroke="#6fdbe4" stroke-width="1.5"/><circle cx="16" cy="15" r="5" fill="none" stroke="#ff7a2f" stroke-width="2.4"/><circle cx="16" cy="15" r="1.6" fill="#ff7a2f"/></svg>
+    Sentinel
+  </div>
+  <div class="stats" id="stats" aria-label="Index statistics"></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Ask the library anything about cyber-security.</h1>
+      <p class="lead">Sentinel reads a collection of security articles and ranks the ones that answer your question. Search in English.</p>
+    </div>
+    <div class="radar" id="radar" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" stroke="#6fdbe4" stroke-width="1.2">
+        <circle cx="100" cy="100" r="96" stroke-width="2" opacity=".8"/>
+        <circle cx="100" cy="100" r="68" opacity=".55"/><circle cx="100" cy="100" r="40" opacity=".55"/>
+        <path d="M100 4v192M4 100h192" opacity=".35"/>
+        <circle cx="100" cy="100" r="5" fill="#ff7a2f" stroke="none"/>
+      </svg>
+      <svg class="sweep" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a2f" stop-opacity="0"/><stop offset="1" stop-color="#ff7a2f" stop-opacity=".55"/></linearGradient></defs>
+        <path d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" fill="url(#g)"/><path d="M100 100V4" stroke="#ff7a2f" stroke-width="2"/></svg>
+    </div>
+  </section>
+
+  <section class="panel">
+    <form id="form" autocomplete="off">
+      <div class="field"><input id="q" type="search" placeholder="how do attackers steal passwords" aria-label="Search query" autofocus></div>
+      <button class="go" id="go" type="submit">Search</button>
+      <button class="reset" id="reset" type="button" title="New search (Esc)" aria-label="Start a new search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+      </button>
+    </form>
+    <div class="modes" id="modes" role="tablist" aria-label="Search mode"></div>
+    <p class="modehint" id="modehint"></p>
+    <div class="chips" id="chips"><span>Try:</span></div>
+  </section>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <ol class="list hidden" id="list"></ol>
+</main>
+<footer><div class="wrap">Sentinel · information retrieval course project</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const q=$('q'), go=$('go'), statusEl=$('status'), list=$('list'), radar=$('radar');
+
+const MODES = {
+  hybrid:  {label:'Hybrid',   hint:'Combines meaning (embeddings) with exact words (TF-IDF). Best for most questions.', ph:'how do attackers steal passwords'},
+  keyword: {label:'Keyword',  hint:'Matches the words you type, ranked by TF-IDF or BM25. Fast and literal.', ph:'firewall packet filtering'},
+  semantic:{label:'Semantic', hint:'Matches by meaning, even when the document uses different words.', ph:'flooding a server so nobody can use it'},
+  boolean: {label:'Boolean',  hint:'Combine words with AND, OR, NOT and parentheses. Results are matches, not ranked scores.', ph:'phishing AND (email OR password) NOT malware'}
+};
+const EXAMPLES = [
+  ['how do attackers steal passwords','hybrid'],
+  ['flooding a server with requests','semantic'],
+  ['encryption AND key','boolean'],
+  ['sql injection','keyword']
+];
+let mode='hybrid', seq=0, ctrl=null, searched=false;
+
+/* ---------- UI setup ---------- */
+$('modes').innerHTML = Object.entries(MODES).map(([k,m]) =>
+  `<button type="button" role="tab" data-mode="${k}" aria-selected="${k===mode}">${m.label}</button>`).join('');
+EXAMPLES.forEach(([text,m]) => {
+  const b=document.createElement('button'); b.type='button'; b.textContent=text;
+  b.onclick=()=>{ setMode(m,false); q.value=text; run(); };
+  $('chips').appendChild(b);
+});
+function setMode(m, rerun=true){
+  mode=m;
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-selected', b.dataset.mode===m));
+  $('modehint').textContent=MODES[m].hint; q.placeholder=MODES[m].ph;
+  if(rerun && searched && q.value.trim()) run();
+}
+$('modes').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setMode(b.dataset.mode); });
+setMode('hybrid',false);
+
+fetch('/api/stats').then(r=>r.json()).then(s=>{
+  $('stats').innerHTML=`<span><b>${s.documents}</b> documents</span><span><b>${s.vocabulary.toLocaleString()}</b> terms</span><span><b>${s.tokens.toLocaleString()}</b> tokens</span>`;
+}).catch(()=>{});
+
+/* ---------- helpers ---------- */
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function highlight(text, terms){
+  if(!terms.length) return esc(text);
+  const re=new RegExp('\\b('+terms.join('|')+')\\w*','gi');
+  let out='', last=0;
+  text.replace(re,(m,_,off)=>{ out+=esc(text.slice(last,off))+'<mark>'+esc(m)+'</mark>'; last=off+m.length; return m; });
+  return out+esc(text.slice(last));
+}
+function termsOf(query){
+  const stop=new Set(['and','or','not','the','how','what','with','that','this','from','into']);
+  return [...new Set(query.toLowerCase().match(/[a-z0-9]{3,}/g)||[])].filter(w=>!stop.has(w))
+    .map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+}
+function setStatus(text, err=false){ statusEl.textContent=text; statusEl.classList.toggle('err',err); }
+
+/* ---------- search ---------- */
+async function run(){
+  const query=q.value.trim();
+  if(!query){ q.focus(); return; }
+  if(ctrl) ctrl.abort();
+  ctrl=new AbortController(); const mine=++seq;
+  searched=true; go.disabled=true; radar.classList.add('scanning');
+  list.classList.add('hidden'); list.innerHTML='';
+  $('chips').classList.add('hidden');
+  setStatus('Scanning documents… the first semantic search also loads the model, so give it a few seconds.');
+  const isBool = mode==='boolean';
+  try{
+    const r=await fetch(isBool?'/api/boolean':'/api/search',{
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:ctrl.signal,
+      body:JSON.stringify(isBool?{query}:{query,mode,top_k:10})
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(typeof data.detail==='string'?data.detail:'Search failed. Check the query and try again.');
+    if(mine!==seq) return;
+    render(data, query, isBool);
+  }catch(err){
+    if(err.name==='AbortError'||mine!==seq) return;
+    setStatus(err.message||'Something went wrong. Is the server running?', true);
+  }finally{
+    if(mine===seq){ go.disabled=false; radar.classList.remove('scanning'); }
+  }
+}
+
+function render(data, query, isBool){
+  const items=data.results||[];
+  const arabic=/[\u0600-\u06FF]/.test(query);
+  if(!items.length){
+    setStatus(arabic?'No matches. The collection is in English, so try your query in English.':'No matching documents. Try other words or switch the search mode.');
+    return;
+  }
+  setStatus(`${data.count} result${data.count===1?'':'s'} · ${data.method||'Boolean match'}`);
+  const terms=termsOf(query), max=Math.max(...items.map(x=>x.score||0),1e-9);
+  list.innerHTML=items.map((x,i)=>{
+    let title=x.title, url=x.url, text=x.preview||'';
+    if(isBool){ url=String(x.document||'').split('|').pop().trim(); }
+    const side = isBool ? `<div class="score">match</div>`
+      : `<div class="score"><b>${esc(x.score)}</b>score<div class="bar"><i style="width:${Math.max(4,(x.score/max)*100)}%"></i></div></div>`;
+    return `<li class="row"><div class="rank">${isBool?i+1:esc(x.rank)}</div>
+      <div><h2>${esc(title)}</h2>${url?`<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(url)}</a>`:''}
+      ${text?`<p>${highlight(text,terms)}</p>`:''}</div>${side}</li>`;
+  }).join('');
+  list.classList.remove('hidden');
+}
+
+/* ---------- reset ---------- */
+function reset(){
+  if(ctrl) ctrl.abort(); seq++; searched=false;
+  q.value=''; list.innerHTML=''; list.classList.add('hidden');
+  $('chips').classList.remove('hidden');
+  setStatus(''); go.disabled=false; radar.classList.remove('scanning');
+  q.focus();
+}
+$('reset').addEventListener('click', reset);
+q.addEventListener('keydown', e=>{ if(e.key==='Escape') reset(); });
+$('form').addEventListener('submit', e=>{ e.preventDefault(); run(); });
+
+/* ---------- background: drifting network ---------- */
+(function(){
+  const c=$('net'), x=c.getContext('2d'), rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W,H,N=[];
+  function size(){
+    const d=devicePixelRatio||1; W=innerWidth; H=innerHeight;
+    c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(70,W*H/20000));
+    N=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:i%17===0}));
+  }
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    if(!rm) for(const p of N){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1; }
+    for(let i=0;i<N.length;i++) for(let j=i+1;j<N.length;j++){
+      const d=Math.hypot(N[i].x-N[j].x,N[i].y-N[j].y);
+      if(d<150){ x.strokeStyle=`rgba(111,219,228,${.18*(1-d/150)})`; x.lineWidth=1; x.beginPath(); x.moveTo(N[i].x,N[i].y); x.lineTo(N[j].x,N[j].y); x.stroke(); }
+    }
+    for(const p of N){
+      x.beginPath(); x.arc(p.x,p.y,p.a?3.2:1.8,0,6.283); x.fillStyle=p.a?'#ff7a2f':'rgba(143,222,230,.7)'; x.fill();
+      if(p.a){ x.beginPath(); x.arc(p.x,p.y,7+3*Math.sin(t/500+p.x),0,6.283); x.strokeStyle='rgba(255,122,47,.35)'; x.stroke(); }
+    }
+    if(!rm) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize',()=>{ size(); if(rm) draw(0); }); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

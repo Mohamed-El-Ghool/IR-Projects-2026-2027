@@ -1,0 +1,186 @@
+{
+  "keyword": {
+    "summary": {
+      "P@3": 0.4047619047619047,
+      "R@3": 0.9642857142857143,
+      "F1@3": 0.5571428571428572,
+      "P@5": 0.24285714285714288,
+      "R@5": 0.9642857142857143,
+      "F1@5": 0.380952380952381,
+      "NDCG@5": 0.9183731527930268,
+      "MAP": 0.9047619047619048,
+      "MRR": 0.9166666666666667,
+      "queries": 14
+    },
+    "per_query": [
+      {
+        "query": "what is malware and how does it infect computers",
+        "P@3": 0.6666666666666666,
+        "R@3": 1.0,
+        "F1@3": 0.8,
+        "P@5": 0.4,
+        "R@5": 1.0,
+        "F1@5": 0.5714285714285715,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "fraudulent emails that trick users into giving their passwords",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "encrypting victim files and demanding a bitcoin payment",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "network barrier that filters incoming and outgoing traffic",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "protecting data with cryptographic keys and ciphers",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "flooding a server with requests to make it unavailable",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "inserting malicious SQL statements into database queries",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "detecting suspicious network activity and raising alerts",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "using a second factor such as a one-time code to log in",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "overview of protecting computer systems from cyber attacks",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 0.6309297535714575,
+        "AP": 0.5,
+        "RR": 0.5
+      },
+      {
+        "query": "software that damages or spies on a system",
+        "P@3": 0.3333333333333333,
+        "R@3": 0.5,
+        "F1@3": 0.4,
+        "P@5": 0.2,
+        "R@5": 0.5,
+        "F1@5": 0.28571428571428575,
+        "NDCG@5": 0.3065735963827292,
+        "AP": 0.3333333333333333,
+        "RR": 0.3333333333333333
+      },
+      {
+        "query": "denial of service attack and firewall protection",
+        "P@3": 0.6666666666666666,
+        "R@3": 1.0,
+        "F1@3": 0.8,
+        "P@5": 0.4,
+        "R@5": 1.0,
+        "F1@5": 0.5714285714285715,
+        "NDCG@5": 0.9197207891481876,
+        "AP": 0.8333333333333333,
+        "RR": 1.0
+      },
+      {
+        "query": "authentication and login security with multiple factors",
+        "P@3": 0.3333333333333333,
+        "R@3": 1.0,
+        "F1@3": 0.5,
+        "P@5": 0.2,
+        "R@5": 1.0,
+        "F1@5": 0.33333333333333337,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      },
+      {
+        "query": "vulnerabilities in web applications and databases",
+        "P@3": 0.6666666666666666,
+        "R@3": 1.0,
+        "F1@3": 0.8,
+        "P@5": 0.4,
+        "R@5": 1.0,
+        "F1@5": 0.5714285714285715,
+        "NDCG@5": 1.0,
+        "AP": 1.0,
+        "RR": 1.0
+      }
+    ]
+  }
+}
