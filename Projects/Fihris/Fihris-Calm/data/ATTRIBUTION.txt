@@ -1,0 +1,18 @@
+Source corpus: Python documentation and Python Enhancement Proposals (PEPs).
+
+Python documentation source: https://docs.python.org/3/
+Copyright (c) 2001 Python Software Foundation; All Rights Reserved.
+License: Python Software Foundation License Version 2.
+Documentation examples and recipes additionally use the Zero-Clause BSD License.
+The complete documentation license text is included in PYTHON-LICENSE.txt.
+
+PEP source: https://peps.python.org/
+Individual PEPs retain their author names, status, copyright notices and license
+sections in their extracted text. Consult each source URL for its specific terms.
+PEPs may be historical, rejected, withdrawn or superseded; inclusion is for text
+retrieval experiments and does not imply endorsement or current implementation.
+
+Changes made for this corpus: extracted main HTML article content as plain text,
+removed navigation, scripts, styles and link-anchor markers, normalized whitespace,
+excluded short pages, and removed exact normalized-text duplicates. No translations,
+synthetic articles, text expansion, or paragraph splitting were used.
