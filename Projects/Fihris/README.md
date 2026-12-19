@@ -1,10 +1,9 @@
-# Fihris - Information Retrieval Project
+# Fihris – Information Retrieval Project
 
 ## Team Name
 Fihris
 
 ## Team Members
-
 1. Radwan Ahmed Hussein Ali
 2. Mahmoud Awad Mahmoud
 3. Mohamed Abdelsayed Mohamed
@@ -14,13 +13,38 @@ Fihris
 7. Mahmoud Nageh Mahmoud
 
 ## Project Description
-Information Retrieval (IR) Project.
+Fihris is an Information Retrieval project designed to collect, process, index, and retrieve documents based on user search queries.
 
-## Technologies and Tools Used
+## Main Features
+- Web crawling and document collection.
+- Text preprocessing and tokenization.
+- Stop-word removal.
+- Stemming using Porter Stemmer.
+- Inverted index construction.
+- TF-IDF weighting.
+- Cosine similarity ranking.
+- Search results ranked by relevance.
+
+## Technologies Used
 - Python
+- HTML, CSS, and JavaScript
+- NLTK
+- BeautifulSoup
+- Requests
 
-## How to Run the Project
-Instructions will be added according to the project implementation.
+## Installation
+Install the required Python packages:
 
-## Screenshots and Demonstration
-Screenshots and demonstration video will be provided.
+```bash
+pip install -r requirements.txt
+```
+
+## Project Files
+- `collect_documents.py`: Collects documents from the web.
+- `search_python.py`: Implements the Python search engine.
+- `check_python.py`: Tests the search engine.
+- `requirements.txt`: Lists the required Python packages.
+- `dist/`: Contains the web application files.
+
+## Demonstration
+The project demonstration video and screenshots will be added here.
