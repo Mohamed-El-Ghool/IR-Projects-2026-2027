@@ -1,0 +1,11 @@
+numpy
+pandas
+nltk
+scikit-learn
+spacy
+sentence-transformers>=5,<6
+transformers>=4.57,<5
+chromadb
+requests
+beautifulsoup4
+ipykernel
