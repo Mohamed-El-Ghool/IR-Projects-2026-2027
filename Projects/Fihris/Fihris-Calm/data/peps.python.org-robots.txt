@@ -1,0 +1,3 @@
+# robots.txt returned HTTP 404; no restrictions supplied.
+User-agent: *
+Allow: /
