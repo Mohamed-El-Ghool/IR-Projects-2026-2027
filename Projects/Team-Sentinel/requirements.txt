@@ -1,0 +1,7 @@
+requests>=2.31
+beautifulsoup4>=4.12
+nltk>=3.8
+numpy>=1.24
+sentence-transformers>=2.6
+fastapi>=0.110
+uvicorn>=0.29

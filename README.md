@@ -1,4 +1,5 @@
 # Information Retrieval (IR) Course Projects
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/cd1e6b90-0c19-4b1a-85e8-d16ec849cb04" />
 
 ## 📚 Course Content
  
