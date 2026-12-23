@@ -1,0 +1,22 @@
+OPPORTUNITYHUB - EVALUATION REPORT
+=================================================================
+
+Number of evaluated queries: 8
+Evaluation cutoff: Top 10
+
+SYSTEM COMPARISON
+-----------------------------------------------------------------
+Metric            Keyword        Semantic       Hybrid         
+Precision@10      0.3125         0.5500         0.7375         
+Recall@10         0.2720         0.6044         0.7462         
+F1-Score          0.2768         0.5360         0.7075         
+AP                0.1436         0.4547         0.6539         
+RR                0.3274         0.8125         0.9375         
+NDCG@10           0.3006         0.6796         0.8504         
+
+CONCLUSION
+-----------------------------------------------------------------
+Hybrid achieved the highest average NDCG@10 among the evaluated systems.
+The results are based on manually judged relevance labels in the candidate pool.
+
+Note: This is a pool-based evaluation. Recall is calculated against relevant documents identified in the judged candidate pool, not against every potentially relevant document in the complete dataset.
