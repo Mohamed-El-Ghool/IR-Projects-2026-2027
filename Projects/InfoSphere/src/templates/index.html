@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InfoSphere</title>
+
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="{{ url_for('static', filename='favicon.ico') }}"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img
+                src="{{ url_for('static', filename='Logo.png') }}"
+                alt="InfoSphere Logo"
+                class="brand-logo"
+                width="50"
+                height="50"
+            >
+
+            <div>
+                <div class="brand-name">InfoSphere</div>
+                <div class="brand-tag">Find the right knowledge, fast!</div>
+            </div>
+
+        </div>
+
+        <div class="tip">
+            <strong>Tip</strong>
+            <p>Use specific keywords for better results!</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <h1>Academic Document Search Engine</h1>
+
+        <p class="subtitle">
+            Search through a collection of {{ total }} academic documents.
+        </p>
+
+
+        <form class="search-form" action="/" method="get">
+
+            <label for="q" class="sr-only">Search query</label>
+
+            <input
+                id="q"
+                name="q"
+                type="text"
+                value="{{ query }}"
+                placeholder="Type your query, e.g. decision tree"
+                autofocus
+            >
+
+            <label for="method" class="sr-only">Search method</label>
+
+            <select id="method" name="method" aria-label="Search method">
+
+                <option value="keyword"
+                    {% if method == 'keyword' %}selected{% endif %}>
+                    Keyword Search
+                </option>
+
+                <option value="semantic"
+                    {% if method == 'semantic' %}selected{% endif %}>
+                    Semantic Search
+                </option>
+
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+
+        {% if results is not none %}
+
+        <div class="summary">
+
+            <span>
+                Results for:
+                <span class="chip">&ldquo;{{ query }}&rdquo;</span>
+            </span>
+
+            <span class="count">
+                {{ 'Semantic Search' if method == 'semantic' else 'Keyword Search' }}
+                · Showing {{ results|length }} results
+            </span>
+
+        </div>
+
+
+        {% for r in results %}
+
+        <article class="card">
+
+            <div class="rank" aria-label="Rank {{ r.rank }}">
+                {{ r.rank }}
+            </div>
+
+            <div class="body">
+
+                <h2>{{ r.title }}</h2>
+
+                <div class="url">{{ r.url }}</div>
+
+                <p>{{ r.snippet }}...</p>
+
+            </div>
+
+            <div class="side">
+
+                <span class="score">
+                    Score: {{ '%.2f'|format(r.score) }}
+                </span>
+
+                <a
+                    class="view"
+                    href="{{ r.url }}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    View
+                </a>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <p class="empty">No matching documents.</p>
+
+        {% endfor %}
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

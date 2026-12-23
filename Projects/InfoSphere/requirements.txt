@@ -1,0 +1,9 @@
+flask
+numpy
+requests
+beautifulsoup4
+validators
+spacy
+sentence-transformers
+chromadb
+notebook
