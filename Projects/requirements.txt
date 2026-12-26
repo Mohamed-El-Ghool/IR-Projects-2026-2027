@@ -1,0 +1,10 @@
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+feedparser>=6.0.11
+dateparser>=1.2.0
+numpy>=1.26.4
+scipy>=1.13.1
+scikit-learn>=1.5.0
+nltk>=3.9.1
+
+# Multilingual semantic search

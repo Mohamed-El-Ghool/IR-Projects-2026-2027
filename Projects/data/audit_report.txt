@@ -1,0 +1,96 @@
+
+1. DATASET OVERVIEW
+----------------------------------------
+Total records: 6222
+Total columns: 18
+Memory usage: 19.88 MB
+
+2. DATASET COLUMNS
+----------------------------------------
+id: str
+title: str
+type: str
+organization: str
+country: str
+remote: bool
+level: str
+field: str
+deadline: str
+deadline_ts: int64
+language: str
+description: str
+tags: object
+url: str
+source: str
+posted_at: str
+scraped_at: str
+is_open: bool
+
+3. MISSING VALUES
+----------------------------------------
+id: 0 (0.00%)
+title: 0 (0.00%)
+type: 0 (0.00%)
+organization: 0 (0.00%)
+country: 0 (0.00%)
+remote: 0 (0.00%)
+level: 0 (0.00%)
+field: 0 (0.00%)
+deadline: 5090 (81.81%)
+deadline_ts: 0 (0.00%)
+language: 0 (0.00%)
+description: 0 (0.00%)
+tags: 0 (0.00%)
+url: 0 (0.00%)
+source: 0 (0.00%)
+posted_at: 0 (0.00%)
+scraped_at: 0 (0.00%)
+is_open: 0 (0.00%)
+
+4. EMPTY STRINGS
+----------------------------------------
+
+5. DUPLICATES
+----------------------------------------
+Duplicate IDs: 0
+Duplicate URLs: 0
+
+6. OPPORTUNITY TYPES
+----------------------------------------
+job: 4290
+scholarship: 1666
+internship: 266
+
+7. SOURCES
+----------------------------------------
+arbeitnow: 2066
+weworkremotely: 1799
+afterschoolafrica: 1097
+himalayas: 326
+opportunitydesk: 250
+opportunitiesforafricans: 250
+scholars4dev: 241
+remoteok: 92
+jobicy: 91
+remotive: 10
+
+8. LANGUAGES
+----------------------------------------
+en: 6222
+
+9. DESCRIPTION LENGTH
+----------------------------------------
+Minimum: 35
+Median: 4000
+Maximum: 4000
+Empty descriptions: 0
+Descriptions under 100 characters: 3
+
+10. OPEN STATUS
+----------------------------------------
+True: 5452
+False: 770
+
+11. URL VALIDATION
+----------------------------------------
+Invalid or empty URLs: 0
